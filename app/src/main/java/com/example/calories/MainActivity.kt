@@ -10,6 +10,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.RadioButton
+import androidx.compose.ui.Alignment
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.runtime.getValue
@@ -51,6 +54,7 @@ class MainActivity : ComponentActivity() {
 fun CalorieApp(modifier: Modifier = Modifier) {
 
     var weightInput by remember { mutableStateOf("") }
+    var male by remember { mutableStateOf(true) }
 
     Column(
         modifier = modifier.padding(8.dp),
@@ -61,6 +65,11 @@ fun CalorieApp(modifier: Modifier = Modifier) {
         WeightField(
             weightInput = weightInput,
             onValueChange = { weightInput = it }
+        )
+
+        GenderChoices(
+            male = male,
+            setGenderMale = { male = it }
         )
     }
 }
@@ -93,6 +102,36 @@ fun WeightField(
         ),
         modifier = Modifier.fillMaxWidth()
     )
+}
+
+@Composable
+fun GenderChoices(
+    male: Boolean,
+    setGenderMale: (Boolean) -> Unit
+) {
+    Column {
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            RadioButton(
+                selected = male,
+                onClick = { setGenderMale(true) }
+            )
+
+            Text(text = "Male")
+        }
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            RadioButton(
+                selected = !male,
+                onClick = { setGenderMale(false) }
+            )
+
+            Text(text = "Female")
+        }
+    }
 }
 
 @Preview(showBackground = true)
