@@ -10,6 +10,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -42,11 +49,19 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun CalorieApp(modifier: Modifier = Modifier) {
+
+    var weightInput by remember { mutableStateOf("") }
+
     Column(
         modifier = modifier.padding(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Heading("Calories")
+
+        WeightField(
+            weightInput = weightInput,
+            onValueChange = { weightInput = it }
+        )
     }
 }
 
@@ -60,6 +75,23 @@ fun Heading(title: String) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(top = 16.dp, bottom = 16.dp)
+    )
+}
+
+@Composable
+fun WeightField(
+    weightInput: String,
+    onValueChange: (String) -> Unit
+) {
+    OutlinedTextField(
+        value = weightInput,
+        onValueChange = onValueChange,
+        label = { Text(text = "Enter weight") },
+        singleLine = true,
+        keyboardOptions = KeyboardOptions(
+            keyboardType = KeyboardType.Number
+        ),
+        modifier = Modifier.fillMaxWidth()
     )
 }
 
