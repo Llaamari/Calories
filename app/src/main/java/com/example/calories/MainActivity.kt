@@ -45,6 +45,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
 import com.example.calories.ui.theme.CaloriesTheme
 
 class MainActivity : ComponentActivity() {
@@ -80,7 +81,7 @@ fun CalorieApp(modifier: Modifier = Modifier) {
         modifier = modifier.padding(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Heading("Calories")
+        Heading(stringResource(R.string.heading))
 
         WeightField(
             weightInput = weightInput,
@@ -132,7 +133,7 @@ fun WeightField(
     OutlinedTextField(
         value = weightInput,
         onValueChange = onValueChange,
-        label = { Text(text = "Enter weight") },
+        label = { Text(text = stringResource(R.string.enter_weight)) },
         singleLine = true,
         keyboardOptions = KeyboardOptions(
             keyboardType = KeyboardType.Number
@@ -155,7 +156,7 @@ fun GenderChoices(
                 onClick = { setGenderMale(true) }
             )
 
-            Text(text = "Male")
+            Text(text = stringResource(R.string.male))
         }
 
         Row(
@@ -166,7 +167,7 @@ fun GenderChoices(
                 onClick = { setGenderMale(false) }
             )
 
-            Text(text = "Female")
+            Text(text = stringResource(R.string.female))
         }
     }
 }
@@ -175,15 +176,15 @@ fun GenderChoices(
 fun IntensityList(onClick: (Float) -> Unit) {
 
     var expanded by remember { mutableStateOf(false) }
-    var selectedText by remember { mutableStateOf("Light") }
+    var selectedIndex by remember { mutableIntStateOf(0) }
     var textFieldSize by remember { mutableStateOf(Size.Zero) }
 
     val items = listOf(
-        "Light",
-        "Usual",
-        "Moderate",
-        "Hard",
-        "Very hard"
+        R.string.light to 1.3f,
+        R.string.usual to 1.5f,
+        R.string.moderate to 1.7f,
+        R.string.hard to 2f,
+        R.string.very_hard to 2.2f
     )
 
     val icon = if (expanded) {
@@ -195,18 +196,22 @@ fun IntensityList(onClick: (Float) -> Unit) {
     Column {
         OutlinedTextField(
             readOnly = true,
-            value = selectedText,
-            onValueChange = { selectedText = it },
+            value = stringResource(items[selectedIndex].first),
+            onValueChange = {},
             modifier = Modifier
                 .fillMaxWidth()
                 .onGloballyPositioned { coordinates ->
                     textFieldSize = coordinates.size.toSize()
                 },
-            label = { Text("Select intensity") },
+            label = {
+                Text(stringResource(R.string.select_intensity))
+            },
             trailingIcon = {
                 Icon(
                     imageVector = icon,
-                    contentDescription = "Select intensity",
+                    contentDescription = stringResource(
+                        R.string.select_intensity
+                    ),
                     modifier = Modifier.clickable {
                         expanded = !expanded
                     }
@@ -223,22 +228,14 @@ fun IntensityList(onClick: (Float) -> Unit) {
                 }
             )
         ) {
-            items.forEach { item ->
-
-                val intensity: Float = when (item) {
-                    "Light" -> 1.3f
-                    "Usual" -> 1.5f
-                    "Moderate" -> 1.7f
-                    "Hard" -> 2f
-                    "Very hard" -> 2.2f
-                    else -> 0.0f
-                }
-
+            items.forEachIndexed { index, item ->
                 DropdownMenuItem(
-                    text = { Text(item) },
+                    text = {
+                        Text(stringResource(item.first))
+                    },
                     onClick = {
-                        onClick(intensity)
-                        selectedText = item
+                        onClick(item.second)
+                        selectedIndex = index
                         expanded = false
                     }
                 )
@@ -255,6 +252,7 @@ fun Calculation(
     setResult: (Int) -> Unit
 ) {
     Button(
+        enabled = weight > 0,
         onClick = {
             if (male) {
                 setResult(
@@ -268,7 +266,7 @@ fun Calculation(
         },
         modifier = Modifier.fillMaxWidth()
     ) {
-        Text(text = "Calculate")
+        Text(text = stringResource(R.string.calculate))
     }
 }
 
