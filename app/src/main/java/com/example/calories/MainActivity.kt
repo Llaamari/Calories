@@ -36,6 +36,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.Button
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
@@ -67,8 +70,11 @@ class MainActivity : ComponentActivity() {
 fun CalorieApp(modifier: Modifier = Modifier) {
 
     var weightInput by remember { mutableStateOf("") }
+    val weight = weightInput.toIntOrNull() ?: 0
+
     var male by remember { mutableStateOf(true) }
     var intensity by remember { mutableFloatStateOf(1.3f) }
+    var result by remember { mutableIntStateOf(0) }
 
     Column(
         modifier = modifier.padding(8.dp),
@@ -88,6 +94,19 @@ fun CalorieApp(modifier: Modifier = Modifier) {
 
         IntensityList(
             onClick = { intensity = it }
+        )
+
+        Text(
+            text = result.toString(),
+            color = MaterialTheme.colorScheme.secondary,
+            fontWeight = FontWeight.Bold
+        )
+
+        Calculation(
+            male = male,
+            weight = weight,
+            intensity = intensity,
+            setResult = { result = it }
         )
     }
 }
@@ -225,6 +244,31 @@ fun IntensityList(onClick: (Float) -> Unit) {
                 )
             }
         }
+    }
+}
+
+@Composable
+fun Calculation(
+    male: Boolean,
+    weight: Int,
+    intensity: Float,
+    setResult: (Int) -> Unit
+) {
+    Button(
+        onClick = {
+            if (male) {
+                setResult(
+                    ((879 + 10.2 * weight) * intensity).toInt()
+                )
+            } else {
+                setResult(
+                    ((795 + 7.18 * weight) * intensity).toInt()
+                )
+            }
+        },
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Text(text = "Calculate")
     }
 }
 
